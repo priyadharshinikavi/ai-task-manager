@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#4f46e5" />
+    <title>Taskflow - Task Manager</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main id="authView" class="auth-shell">
+      <section class="auth-visual d-none d-lg-flex">
+        <div class="brand">
+          <span class="brand-mark"><i class="bi bi-check2"></i></span>
+          <span>Taskflow</span>
+        </div>
+
+        <div class="visual-copy">
+          <span class="eyebrow">Plan less. Achieve more.</span>
+          <h1>Make today count.</h1>
+          <p>Stay organized, focused, and in control of everything that matters.</p>
+        </div>
+
+        <div class="floating-card floating-card-main">
+          <div class="card-check"><i class="bi bi-check-lg"></i></div>
+          <div>
+            <small>Today</small>
+            <strong>3 tasks completed</strong>
+          </div>
+          <div class="progress-ring">75%</div>
+        </div>
+
+        <div class="floating-card floating-card-small">
+          <div class="mini-avatars">
+            <span>A</span><span>M</span><span>J</span>
+          </div>
+          <strong>Great progress!</strong>
+        </div>
+
+        <div class="decor decor-one"></div>
+        <div class="decor decor-two"></div>
+      </section>
+
+      <section class="auth-panel">
+        <div class="auth-mobile-brand d-lg-none">
+          <span class="brand-mark"><i class="bi bi-check2"></i></span>
+          <span>Taskflow</span>
+        </div>
+
+        <div class="auth-card">
+          <div class="auth-heading">
+            <h2 id="authTitle">Welcome back</h2>
+            <p id="authSubtitle">Sign in to continue to your workspace</p>
+          </div>
+
+          <div class="auth-tabs" role="tablist">
+            <button id="loginTab" class="auth-tab active" type="button" role="tab">Sign in</button>
+            <button id="registerTab" class="auth-tab" type="button" role="tab">Create account</button>
+          </div>
+
+          <form id="authForm" novalidate>
+            <div id="nameField" class="mb-3 d-none">
+              <label class="form-label" for="nameInput">Full name</label>
+              <div class="input-wrap">
+                <i class="bi bi-person"></i>
+                <input id="nameInput" class="form-control" type="text" placeholder="Enter your name" autocomplete="name" />
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label" for="emailInput">Email address</label>
+              <div class="input-wrap">
+                <i class="bi bi-envelope"></i>
+                <input id="emailInput" class="form-control" type="email" placeholder="you@example.com" autocomplete="email" required />
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <div class="label-row">
+                <label class="form-label" for="passwordInput">Password</label>
+                <button id="forgotPassword" class="text-button d-none" type="button">Forgot password?</button>
+              </div>
+              <div class="input-wrap">
+                <i class="bi bi-lock"></i>
+                <input id="passwordInput" class="form-control" type="password" placeholder="Enter your password" autocomplete="current-password" required />
+                <button id="togglePassword" class="password-toggle" type="button" aria-label="Show password">
+                  <i class="bi bi-eye"></i>
+                </button>
+              </div>
+            </div>
+
+            <div id="authError" class="alert alert-danger py-2 d-none" role="alert"></div>
+            <button id="authSubmit" class="btn auth-submit" type="submit">Sign in <i class="bi bi-arrow-right"></i></button>
+          </form>
+
+          <p class="auth-footer"><span id="authFooterText">New to Taskflow?</span> <button id="authFooterAction" type="button">Create an account</button></p>
+        </div>
+      </section>
+    </main>
+
+    <section id="appView" class="app-shell d-none">
+      <aside class="sidebar">
+        <div class="sidebar-brand">
+          <span class="brand-mark"><i class="bi bi-check2"></i></span>
+          <span>Taskflow</span>
+        </div>
+
+        <nav class="side-nav">
+          <button class="nav-item active" type="button" data-filter="all">
+            <i class="bi bi-grid"></i><span>My tasks</span><b id="allCount">0</b>
+          </button>
+          <button class="nav-item" type="button" data-filter="active">
+            <i class="bi bi-circle"></i><span>In progress</span><b id="activeCount">0</b>
+          </button>
+          <button class="nav-item" type="button" data-filter="completed">
+            <i class="bi bi-check2-circle"></i><span>Completed</span><b id="completedCount">0</b>
+          </button>
+        </nav>
+
+        <div class="sidebar-bottom">
+          <div class="profile">
+            <div id="profileAvatar" class="profile-avatar">U</div>
+            <div class="profile-meta">
+              <strong id="profileName">User</strong>
+              <small id="profileEmail">user@example.com</small>
+            </div>
+          </div>
+          <button id="logoutButton" class="logout-button" type="button" title="Sign out">
+            <i class="bi bi-box-arrow-right"></i>
+          </button>
+        </div>
+      </aside>
+
+      <div class="main-area">
+        <header class="topbar">
+          <button id="menuButton" class="icon-button d-lg-none" type="button" aria-label="Open menu">
+            <i class="bi bi-list"></i>
+          </button>
+          <div class="today-date" id="todayDate"></div>
+          <div class="top-actions">
+            <button id="themeButton" class="icon-button" type="button" aria-label="Toggle theme">
+              <i class="bi bi-moon"></i>
+            </button>
+          </div>
+        </header>
+
+        <div class="task-page">
+          <div class="page-heading">
+            <div>
+              <p class="page-kicker">Workspace</p>
+              <h1>My tasks</h1>
+            </div>
+            <button id="addTaskButton" class="btn add-task-button" type="button">
+              <i class="bi bi-plus-lg"></i><span>New task</span>
+            </button>
+          </div>
+
+          <section class="stats-grid">
+            <article class="stat-card">
+              <div class="stat-icon purple"><i class="bi bi-list-check"></i></div>
+              <div><small>Total tasks</small><strong id="totalStat">0</strong></div>
+            </article>
+            <article class="stat-card">
+              <div class="stat-icon amber"><i class="bi bi-clock"></i></div>
+              <div><small>In progress</small><strong id="progressStat">0</strong></div>
+            </article>
+            <article class="stat-card">
+              <div class="stat-icon green"><i class="bi bi-check2"></i></div>
+              <div><small>Completed</small><strong id="completedStat">0</strong></div>
+            </article>
+          </section>
+
+          <section class="task-panel">
+            <div class="task-toolbar">
+              <h2 id="taskListTitle">Today’s tasks</h2>
+              <div class="search-wrap">
+                <i class="bi bi-search"></i>
+                <input id="searchInput" type="search" placeholder="Search tasks..." />
+              </div>
+            </div>
+            <div id="taskList" class="task-list"></div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <div class="modal fade" id="taskModal" tabindex="-1" aria-labelledby="taskModalLabel" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content task-modal">
+          <div class="modal-header">
+            <h5 class="modal-title" id="taskModalLabel">Create a new task</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <form id="taskForm">
+            <div class="modal-body">
+              <input id="taskId" type="hidden" />
+              <div class="mb-3">
+                <label class="form-label" for="taskTitle">Task title</label>
+                <input id="taskTitle" class="form-control" type="text" placeholder="What needs to be done?" maxlength="100" required />
+              </div>
+              <div class="mb-3">
+                <label class="form-label" for="taskDescription">Description <span>(optional)</span></label>
+                <textarea id="taskDescription" class="form-control" rows="3" placeholder="Add a few details..." maxlength="300"></textarea>
+              </div>
+              <div class="row g-3">
+                <div class="col-sm-4">
+                  <label class="form-label" for="taskDueDate">Due date</label>
+                  <input id="taskDueDate" class="form-control" type="date" />
+                </div>
+                <div class="col-sm-4">
+                  <label class="form-label" for="taskDueTime">Due time</label>
+                  <input id="taskDueTime" class="form-control" type="time" />
+                </div>
+                <div class="col-sm-4">
+                  <label class="form-label" for="taskPriority">Priority</label>
+                  <select id="taskPriority" class="form-select">
+                    <option value="medium">Medium</option>
+                    <option value="high">High</option>
+                    <option value="low">Low</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="btn cancel-button" data-bs-dismiss="modal">Cancel</button>
+              <button id="saveTaskButton" type="submit" class="btn save-button">Create task</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <div id="toast" class="toast-message" role="status" aria-live="polite">
+      <i class="bi bi-check-circle-fill"></i><span></span>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
